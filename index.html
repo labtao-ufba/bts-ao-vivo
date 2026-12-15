@@ -84,7 +84,9 @@ header p{margin:8px 0 0;color:var(--mut);max-width:62ch}
 .big{font-family:"Barlow Condensed";font-weight:700;font-size:34px;line-height:1.1;display:flex;align-items:center;gap:10px}
 .big svg{width:30px;height:30px;flex:none}
 .card p{margin:2px 0 0;color:var(--mut);font-size:15px}
-.tide svg{display:block;width:100%;height:70px}
+.tide svg{display:block;width:100%;height:150px;overflow:visible}
+.tide svg text{font:12px Barlow,sans-serif;fill:#d9eef2}
+.tide svg text.d{font-weight:600;fill:#eef0ea;font-size:13px}
 </style>
 <section class="wrap now" aria-live="polite">
   <div class="card"><h2>Maré no canal da Barra</h2><div class="big"><svg id="tico" viewBox="-16 -16 32 32" aria-hidden="true"></svg><span id="tst">—</span></div><p id="tsub"></p></div>
@@ -115,7 +117,7 @@ header p{margin:8px 0 0;color:var(--mut);max-width:62ch}
   <button class="btn" id="agora">Agora</button>
   <label class="tl">Horário mostrado: <output id="tv">—</output>
     <input type="range" id="t" min="0" max="1" step="0.05" value="0"></label>
-  <div class="tide card"><h2>Nível da maré nos 4 dias (linha) e horário mostrado (losango)</h2><svg id="tchart" viewBox="0 0 1000 70" preserveAspectRatio="none"></svg></div>
+  <div class="tide card"><h2>Nível da maré nos 4 dias: ▲ preamar · ▼ baixa-mar · ◆ horário mostrado</h2><svg id="tchart" role="img" aria-label="Curva do nível da maré com horários de preamar e baixa-mar"></svg></div>
 </section>
 
 <style>
@@ -255,14 +257,22 @@ function ui(){
   $('cst').textContent=`${cs.toFixed(2)} m/s`;$('csub').textContent=`para ${card(cto)} em frente a Lauro de Freitas${D.wh?` · ondas ${lerp(D.wh,t).toFixed(1)} m`:''}`;arrow($('cico'),cto,'');
   chartMark();
 }
-function chart(){const a=D.tide,mn=Math.min(...a),mx=Math.max(...a),sc=v=>62-(v-mn)/(mx-mn||1)*54;
-  const pts=a.map((v,i)=>`${(i/(D.n-1)*1000).toFixed(1)},${sc(v).toFixed(1)}`).join(' ');
-  let days='';for(let i=0;i<D.n;i++){const d=new Date(D.t0+i*3600e3);if(d.getUTCHours()===0)days+=`<line x1="${i/(D.n-1)*1000}" y1="0" x2="${i/(D.n-1)*1000}" y2="70" stroke="#4d7b99" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`}
-  $('tchart').dataset.sc=JSON.stringify([mn,mx]);
-  $('tchart').innerHTML=days+`<polyline points="${pts}" fill="none" stroke="#d9eef2" stroke-width="2" vector-effect="non-scaling-stroke"/><g id="mk"></g>`}
-function chartMark(){const[mn,mx]=JSON.parse($('tchart').dataset.sc||'[0,1]');const x=t/(D.n-1)*1000,y=62-(lerp(D.tide,t)-mn)/(mx-mn||1)*54;
-  const nx=nowIdx()/(D.n-1)*1000;
-  $('mk').innerHTML=`<line x1="${nx}" y1="0" x2="${nx}" y2="70" stroke="#eef0ea" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="${x}" y1="0" x2="${x}" y2="70" stroke="#ffb347" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M${x} ${y-6} L${x+5} ${y} L${x} ${y+6} L${x-5} ${y}Z" fill="#ffb347"/>`}
+let CS=null;
+function chart(){if(!D)return;const svg=$('tchart'),w=svg.clientWidth||800,H=150,top=24,bot=108,a=D.tide,mn=Math.min(...a),mx=Math.max(...a);
+  const X=i=>8+i/(D.n-1)*(w-16),Y=v=>bot-(v-mn)/(mx-mn||1)*(bot-top);CS={X,Y};
+  let g='';
+  for(let i=0;i<D.n;i++){const d=new Date(D.t0+i*3600e3);if(d.getUTCHours()===0){g+=`<line x1="${X(i)}" y1="4" x2="${X(i)}" y2="${H-24}" stroke="#4d7b99" stroke-dasharray="3 3"/>`}
+    if(d.getUTCHours()===12){g+=`<text class="d" x="${X(i)}" y="${H-4}" text-anchor="middle">${DIAS[d.getUTCDay()]} ${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')}</text>`}}
+  g+=`<polyline points="${a.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="#d9eef2" stroke-width="2"/>`;
+  const small=w<560;
+  for(const[i,k,h] of EXT){const x=X(i),y=Y(h),up=k==='preamar',hr=String(new Date(D.t0+i*3600e3).getUTCHours()).padStart(2,'0')+'h';
+    g+=up?`<path d="M${x-5} ${y-4}L${x+5} ${y-4}L${x} ${y-12}Z" fill="#eef0ea"/>`:`<path d="M${x-5} ${y+4}L${x+5} ${y+4}L${x} ${y+12}Z" fill="#eef0ea"/>`;
+    if(!small||up)g+=`<text x="${x}" y="${up?y-16:y+25}" text-anchor="middle">${hr}</text>`;
+    else g+=`<text x="${x}" y="${y+25}" text-anchor="middle">${hr}</text>`}
+  svg.setAttribute('viewBox',`0 0 ${w} ${H}`);svg.innerHTML=g+'<g id="mk"></g>';chartMark()}
+function chartMark(){if(!CS)return;const x=CS.X(t),y=CS.Y(lerp(D.tide,t)),nx=CS.X(nowIdx());
+  $('mk').innerHTML=`<line x1="${nx}" y1="4" x2="${nx}" y2="126" stroke="#eef0ea" stroke-width="1"/><line x1="${x}" y1="4" x2="${x}" y2="126" stroke="#ffb347" stroke-width="2"/><path d="M${x} ${y-7}L${x+6} ${y}L${x} ${y+7}L${x-6} ${y}Z" fill="#ffb347"/>`}
+const cro=new ResizeObserver(()=>chart());cro.observe($('tchart'));
 
 const cv=$('cv'),ctx=cv.getContext('2d');let cw=0,ch=0;
 function size(){const dpr=Math.min(2,devicePixelRatio||1);cw=cv.clientWidth;ch=cv.clientHeight;cv.width=cw*dpr;cv.height=ch*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);clearAll()}
