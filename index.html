@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--sea:#04304f;--sea2:#034f83;--ink:#eef0ea;--mut:#a9c3d1;--sand:#e8e2d2;--acc:#ffb347;--line:#4d7b99}
+:root{color-scheme:dark;--sea:#04284e;--sea2:#034f83;--ink:#eef0ea;--mut:#a9c3d1;--sand:#e8e2d2;--acc:#ffb347;--line:#4d7b99}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(180deg,#034f83 0,#04284e 700px) no-repeat,#04284e;color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 button,select,input{font:inherit}
@@ -21,25 +21,39 @@ button,select,input{font:inherit}
 <body>
 
 <style>
-header{padding:20px 0 10px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
-header h1{font-size:clamp(30px,4.6vw,50px)}
-header p{margin:6px 0 0;color:var(--mut);max-width:62ch}
+.top{position:relative;overflow:hidden}
+.top svg.wv{position:absolute;left:0;top:0;width:100%;height:150px;pointer-events:none}
+.brand{display:flex;align-items:center;gap:18px;padding:18px 0 6px;position:relative}
+.brand img.l{height:52px;width:auto}.brand img.u{height:62px;width:auto}
+.brand i{width:2px;height:46px;background:rgba(255,255,255,.55)}
+.brand .stamp{margin-left:auto}
+header{padding:8px 0 10px;position:relative}
+header h1{font-size:clamp(34px,5.4vw,60px)}
+header h1 span{display:block;color:#9fdcf2}
+header p{margin:8px 0 0;color:var(--mut);max-width:62ch}
 .stamp{font-size:14px;color:var(--mut);text-align:right}
 .stamp b{color:var(--ink)}
 .demo{background:var(--acc);color:#1b2427;border-radius:8px;padding:8px 12px;font-weight:600;margin:0 0 12px}
 .demo[hidden]{display:none}
+@media(max-width:600px){.brand img.l{height:38px}.brand img.u{height:46px}.brand i{height:34px}.brand .stamp{flex-basis:100%;text-align:left;margin:4px 0 0}.brand{flex-wrap:wrap}}
 </style>
-<header class="wrap">
-  <div>
-    <h1>A Baía de Todos os Santos respira duas vezes por dia</h1>
-    <p>Maré, correntes e vento previstos por modelos públicos para Salvador, Lauro de Freitas e Camaçari, com atualização automática.</p>
+<div class="top">
+  <svg class="wv" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V70C1000 110 800 40 600 75S200 110 0 60Z" fill="rgba(95,200,232,.07)"/><path d="M0 0H1200V40C950 80 750 15 550 50S180 70 0 30Z" fill="rgba(95,200,232,.06)"/></svg>
+  <div class="wrap brand">
+    <img class="l" src="img/labtao.png" alt="LAB.TAO — Laboratório de Tecnologia Atmosférica e Oceânica">
+    <i aria-hidden="true"></i>
+    <img class="u" src="img/ufba.png" alt="UFBA — Universidade Federal da Bahia">
+    <div class="stamp" id="stamp">carregando dados…</div>
   </div>
-  <div class="stamp" id="stamp">carregando dados…</div>
-</header>
+  <header class="wrap">
+    <h1>A Baía de Todos os Santos <span>respira duas vezes por dia</span></h1>
+    <p>Maré, correntes e vento previstos por modelos públicos para Salvador, Lauro de Freitas e Camaçari, com atualização automática.</p>
+  </header>
+</div>
 <div class="wrap"><p class="demo" id="demo" hidden>Dados de exemplo: os números abaixo são sintéticos. O script de atualização ainda não rodou nesta cópia.</p></div>
 
 <style>
-.map{position:relative;width:100%;aspect-ratio:1800/1284;border-radius:10px;overflow:hidden;background:#14404f}
+.map{position:relative;width:100%;aspect-ratio:1800/1284;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.35);overflow:hidden;background:#14404f}
 .map img,.map canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lb{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;font-size:clamp(9px,1.25vw,15px);line-height:1.1}
 .lb.t{color:#23282a;font-weight:600;text-shadow:0 0 3px #efe9da,0 0 3px #efe9da,0 0 6px #efe9da}
@@ -65,7 +79,7 @@ header p{margin:6px 0 0;color:var(--mut);max-width:62ch}
 
 <style>
 .now{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;padding:14px 0 4px}
-.card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.card{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .card h2{font-size:15px;font-family:Barlow;font-weight:600;color:var(--mut);margin-bottom:2px}
 .big{font-family:"Barlow Condensed";font-weight:700;font-size:34px;line-height:1.1;display:flex;align-items:center;gap:10px}
 .big svg{width:30px;height:30px;flex:none}
@@ -130,6 +144,31 @@ header p{margin:6px 0 0;color:var(--mut);max-width:62ch}
   <p><b>Previsão de modelos, não medição — não use para navegação.</b> Os modelos têm resolução de cerca de 8 km e perdem precisão perto da costa. Para horários oficiais de preamar e baixa-mar, consulte as Tábuas de Marés da Marinha do Brasil (DHN/CHM).</p>
   <p>Dados: <a href="https://open-meteo.com/" style="color:var(--ink)">Open-Meteo</a> (uso não comercial). Correntes e maré: Copernicus Marine Service, Météo-France SMOC, doi:10.48670/moi-00017 e doi:10.48670/moi-00016. Vento: modelos ECMWF, NOAA NCEP e DWD via Open-Meteo. Linha de costa © colaboradores do OpenStreetMap (ODbL). Limites municipais: IBGE. Modelo da baía: LAB.TAO / ICTI-UFBA. Página produzida com apoio do Claude (Anthropic), sob supervisão do LAB.TAO.</p>
 </section>
+
+<style>
+footer{position:relative;margin-top:8px;padding:90px 0 40px;overflow:hidden}
+footer svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.flogos{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px 40px}
+.flogos img.l{height:84px;width:auto}.flogos img.u{height:112px;width:auto}
+.flogos i{width:2px;height:96px;background:rgba(255,255,255,.55)}
+.flinks{position:relative;text-align:center;margin:18px 0 0;font-weight:600}
+.flinks a{color:#fff}
+@media(max-width:600px){.flogos img.l{height:56px}.flogos img.u{height:80px}.flogos i{height:70px}}
+</style>
+<footer>
+  <svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60C200 20 400 100 600 60S1000 20 1200 70V400H0Z" fill="rgba(95,200,232,.10)"/>
+    <path d="M0 120C250 80 450 160 700 115S1050 90 1200 130V400H0Z" fill="rgba(43,155,196,.16)"/>
+    <path d="M0 200C220 160 480 240 720 195S1060 170 1200 210V400H0Z" fill="rgba(3,79,131,.55)"/>
+    <path d="M0 280C260 250 500 320 760 280S1080 260 1200 290V400H0Z" fill="rgba(2,40,78,.8)"/>
+  </svg>
+  <div class="flogos">
+    <img class="l" src="img/labtao.png" alt="LAB.TAO">
+    <i aria-hidden="true"></i>
+    <img class="u" src="img/ufba.png" alt="UFBA">
+  </div>
+  <p class="flinks"><a href="https://www.labtao.com.br">labtao.com.br</a> · <a href="https://www.instagram.com/labtao.ufba/">@labtao.ufba</a> · ICTI / UFBA</p>
+</footer>
 
 <script>
 {
