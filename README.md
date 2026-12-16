@@ -1,5 +1,7 @@
 # BTS ao vivo: maré, correntes e vento
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25262901.svg)](https://doi.org/10.5281/zenodo.25262901)
+
 Mapa interativo da Baía de Todos os Santos e da costa de Salvador, Lauro de Freitas e Camaçari, com previsões públicas atualizadas automaticamente a cada 3 horas. LAB.TAO / ICTI-UFBA.
 
 ## Como publicar no GitHub Pages (uma vez só)
@@ -34,7 +36,9 @@ Depois disso, o GitHub roda `scripts/atualizar.py` a cada 3 horas e grava `data/
 
 ## Como citar
 
-Veja `CITATION.cff` (o GitHub mostra o botão *Cite this repository*). Cada versão publicada recebe um DOI no Zenodo.
+Sena, A. L. S. *BTS ao vivo: mapa interativo de maré, correntes e vento da Baía de Todos os Santos*. LAB.TAO / ICTI-UFBA. Software. Zenodo. https://doi.org/10.5281/zenodo.25262901
+
+Esse DOI aponta sempre para a versão mais recente; a v1.0.0 tem o DOI 10.5281/zenodo.25262902. Veja também `CITATION.cff` (botão *Cite this repository* no GitHub).
 
 ## Licença
 
