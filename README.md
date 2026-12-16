@@ -31,3 +31,13 @@ Depois disso, o GitHub roda `scripts/atualizar.py` a cada 3 horas e grava `data/
 - Uso da Open-Meteo gratuito apenas para fins não comerciais.
 - Não é dado para navegação. Horários oficiais de maré: Tábuas de Marés da Marinha (DHN/CHM).
 - Página produzida com apoio do Claude (Anthropic), sob supervisão do LAB.TAO.
+
+## Como citar
+
+Veja `CITATION.cff` (o GitHub mostra o botão *Cite this repository*). Cada versão publicada recebe um DOI no Zenodo.
+
+## Licença
+
+- **Código** (`index.html`, `scripts/`, `.github/`): Apache License 2.0 — ver `LICENSE`.
+- **Logotipos** do LAB.TAO e da UFBA (`img/`): marcas das respectivas instituições, **não** cobertas pela licença do código.
+- **Dados** em `data/` e o fundo do mapa seguem os termos das fontes: Open-Meteo (uso não comercial, CC BY 4.0), Copernicus Marine, OpenStreetMap (ODbL) e IBGE.

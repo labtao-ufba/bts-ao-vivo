@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Se usar este software, por favor cite-o como abaixo."
+type: software
+title: "BTS ao vivo: mapa interativo de maré, correntes e vento da Baía de Todos os Santos"
+abstract: >-
+  Mapa interativo da Baía de Todos os Santos e da costa de Salvador, Lauro de
+  Freitas e Camaçari (Bahia, Brasil). Combina previsões públicas de maré,
+  correntes (Copernicus Marine / Météo-France SMOC) e vento (via Open-Meteo),
+  atualizadas a cada 3 horas, com um modelo esquemático de enchimento da baía
+  desenvolvido no LAB.TAO para representar a corrente de maré dentro da BTS.
+  Material de divulgação científica; não se destina à navegação.
+authors:
+  - family-names: Sena
+    given-names: André Luis Sousa
+    orcid: "https://orcid.org/0000-0001-8370-9987"
+    affiliation: "Laboratório de Tecnologia Atmosférica e Oceânica (LAB.TAO), Instituto de Ciência, Tecnologia e Inovação (ICTI), Universidade Federal da Bahia (UFBA)"
+version: "1.0.0"
+date-released: "2026-12-15"
+license: Apache-2.0
+repository-code: "https://github.com/labtao-ufba/bts-ao-vivo"
+url: "https://labtao-ufba.github.io/bts-ao-vivo/"
+keywords:
+  - Baía de Todos os Santos
+  - maré
+  - correntes oceânicas
+  - oceanografia costeira
+  - visualização de dados
+  - divulgação científica
+  - Amazônia Azul
