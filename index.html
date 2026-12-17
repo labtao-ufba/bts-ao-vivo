@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BTS ao vivo: maré, correntes e vento</title>
+<title>BTS em movimento: previsão de maré, correntes e vento</title>
 <meta name="claude:search" content="Mapa interativo da Baía de Todos os Santos e da costa de Salvador, Lauro de Freitas e Camaçari com maré, correntes e vento previstos por modelos públicos, atualizados automaticamente. Partículas animadas mostram a água entrando e saindo da baía e o vento sobre o mar e a terra; o leitor escolhe a hora numa linha do tempo de quatro dias. Estilo de carta náutica, parecido com mapas de vento animados.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -31,6 +31,7 @@ header{padding:8px 0 10px;position:relative}
 header h1{font-size:clamp(34px,5.4vw,60px)}
 header h1 span{display:block;color:#9fdcf2}
 header p{margin:8px 0 0;color:var(--mut);max-width:62ch}
+header p.aviso{color:var(--ink);border-left:4px solid var(--acc);padding-left:10px}
 .stamp{font-size:14px;color:var(--mut);text-align:right}
 .stamp b{color:var(--ink)}
 .demo{background:var(--acc);color:#1b2427;border-radius:8px;padding:8px 12px;font-weight:600;margin:0 0 12px}
@@ -47,7 +48,8 @@ header p{margin:8px 0 0;color:var(--mut);max-width:62ch}
   </div>
   <header class="wrap">
     <h1>A Baía de Todos os Santos <span>respira duas vezes por dia</span></h1>
-    <p>Maré, correntes e vento previstos por modelos públicos para Salvador, Lauro de Freitas e Camaçari, com atualização automática.</p>
+    <p>Maré, correntes e vento previstos por modelos públicos para Salvador, Lauro de Freitas e Camaçari, com nova previsão a cada 3 horas.</p>
+    <p class="aviso"><b>Previsão de modelos numéricos, não medição em tempo real.</b> Não use para navegação.</p>
   </header>
 </div>
 <div class="wrap"><p class="demo" id="demo" hidden>Dados de exemplo: os números abaixo são sintéticos. O script de atualização ainda não rodou nesta cópia.</p></div>
@@ -145,7 +147,7 @@ header p{margin:8px 0 0;color:var(--mut);max-width:62ch}
 <section class="wrap note">
   <p><b>Previsão de modelos, não medição — não use para navegação.</b> Os modelos têm resolução de cerca de 8 km e perdem precisão perto da costa. Para horários oficiais de preamar e baixa-mar, consulte as Tábuas de Marés da Marinha do Brasil (DHN/CHM).</p>
   <p>Dados: <a href="https://open-meteo.com/" style="color:var(--ink)">Open-Meteo</a> (uso não comercial). Correntes e maré: Copernicus Marine Service, Météo-France SMOC, doi:10.48670/moi-00017 e doi:10.48670/moi-00016. Vento: modelos ECMWF, NOAA NCEP e DWD via Open-Meteo. Linha de costa © colaboradores do OpenStreetMap (ODbL). Limites municipais: IBGE. Modelo da baía: LAB.TAO / ICTI-UFBA. Página produzida com apoio do Claude (Anthropic), sob supervisão do LAB.TAO.</p>
-  <p>Como citar: Sena, A. L. S. <i>BTS ao vivo</i>. LAB.TAO / ICTI-UFBA. Zenodo. <a href="https://doi.org/10.5281/zenodo.25262901" style="color:var(--ink)">doi:10.5281/zenodo.25262901</a></p>
+  <p>Como citar: Sena, A. L. S. <i>BTS em movimento: previsão de maré, correntes e vento da Baía de Todos os Santos</i>. LAB.TAO / ICTI-UFBA. Zenodo. <a href="https://doi.org/10.5281/zenodo.25262901" style="color:var(--ink)">doi:10.5281/zenodo.25262901</a></p>
 </section>
 
 <style>
@@ -217,7 +219,8 @@ fetch('data/atual.json?v='+Date.now()).then(r=>r.json()).then(j=>{
   RMAX=0;for(let i=1;i<D.n-1;i++)RMAX=Math.max(RMAX,Math.abs(tide[i+1]-tide[i-1])/2);
   RMAX=RMAX||1;EXT=extremes();
   $('demo').hidden=!D.ex;
-  $('stamp').innerHTML=`Atualizado em <b>${fmt(wall(D.gen))}</b><br>${D.ex?'dados de exemplo':'previsão Open-Meteo / Copernicus'}`;
+  {const g=wall(D.gen),nx=new Date(g+3*3600e3),hm=`${String(nx.getUTCHours()).padStart(2,'0')}h${String(nx.getUTCMinutes()).padStart(2,'0')}`;
+   $('stamp').innerHTML=`Previsão gerada em <b>${fmt(g)}</b><br>${D.ex?'dados de exemplo':`próxima por volta de ${hm} · Open-Meteo / Copernicus`}`;}
   $('t').max=D.n-1;t=nowIdx();$('t').value=t;
   chart();ui();
   return fetch('field.json').then(r=>r.json());
