@@ -1,8 +1,8 @@
-# BTS em movimento: previsão de maré, correntes e vento
+# BTS em movimento: painel de estimativas de maré, correntes e vento na Baía de Todos os Santos
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25262901.svg)](https://doi.org/10.5281/zenodo.25262901)
 
-Mapa interativo da Baía de Todos os Santos e da costa de Salvador, Lauro de Freitas e Camaçari, com previsões públicas atualizadas automaticamente a cada 3 horas. LAB.TAO / ICTI-UFBA.
+Painel interativo da Baía de Todos os Santos e da costa de Salvador, Lauro de Freitas e Camaçari, com previsões públicas atualizadas automaticamente a cada 3 horas. LAB.TAO / ICTI-UFBA.
 
 ## Como publicar no GitHub Pages (uma vez só)
 
@@ -36,7 +36,7 @@ Depois disso, o GitHub roda `scripts/atualizar.py` a cada 3 horas e grava `data/
 
 ## Como citar
 
-Sena, A. L. S. *BTS em movimento: previsão de maré, correntes e vento da Baía de Todos os Santos*. LAB.TAO / ICTI-UFBA. Software. Zenodo. https://doi.org/10.5281/zenodo.25262901
+Sena, A. L. S. *BTS em movimento: painel de estimativas de maré, correntes e vento na Baía de Todos os Santos*. LAB.TAO / ICTI-UFBA. Software. Zenodo. https://doi.org/10.5281/zenodo.25262901
 
 Esse DOI aponta sempre para a versão mais recente; a v1.0.0 tem o DOI 10.5281/zenodo.25262902. Veja também `CITATION.cff` (botão *Cite this repository* no GitHub).
 
