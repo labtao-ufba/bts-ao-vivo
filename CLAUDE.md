@@ -16,6 +16,10 @@ Site: https://labtao-ufba.github.io/bts-ao-vivo/ (o nome do repositório continu
 
 Dentro da baía, o escoamento vem do modelo de enchimento ("modo de bombeamento", só continuidade). O potencial resolve ∇²φ = −1 na água da baía, com φ = 0 na fronteira oceânica; a velocidade é −∇φ, escalada por −dη/dt da maré prevista. Não há atrito, quantidade de movimento nem vazão de rios: diga isso sempre que o resultado for usado como dado. Fora da baía, as correntes do SMOC são interpoladas por inverso da distância.
 
+## Correção de 30 minutos (SMOC)
+
+A Open-Meteo rotula o nível do mar e as correntes do SMOC 30 min antes da hora do arquivo original do Copernicus Marine (o valor das 00h30 chega como 00h00). `data/atual.json` e `data/arquivo/` guardam os valores brutos, **sem** correção; quem usar esses arquivos precisa somar 30 min. A página corrige na exibição com a constante `ATRASO` em `index.html`. Se a Open-Meteo corrigir a fonte, `ATRASO` precisa virar 0. Vento e ondas não são alterados.
+
 ## Regras comuns (programa Costa em Movimento, LAB.TAO / ICTI-UFBA)
 
 - Responda e escreva em português do Brasil. Coordenador: Prof. André Luis Sousa Sena (ORCID 0000-0001-8370-9987).
