@@ -21,7 +21,7 @@ Depois disso, o GitHub roda `scripts/atualizar.py` a cada 3 horas e grava `data/
 | `index.html` | A página (mapa, partículas, painéis, linha do tempo). |
 | `base.webp` | Fundo do mapa (linha de costa OSM e limites IBGE). |
 | `field.json` | Campo de corrente de maré da baía (modelo de enchimento LAB.TAO) e máscara de água. |
-| `data/atual.json` | Dados do período: 1 dia antes até 3 dias à frente, de hora em hora. O nível do mar e as correntes estão como a Open-Meteo os entrega, rotulados 30 min antes da hora do modelo; a página corrige isso na exibição. |
+| `data/atual.json` | Dados do período: 1 dia antes até 3 dias à frente, de hora em hora. Nas coletas até 27/12/2026 15h19 UTC, o nível do mar e as correntes estão rotulados 30 min antes da hora certa; a Open-Meteo corrigiu a fonte em seguida. |
 | `scripts/atualizar.py` | Baixa os dados da Open-Meteo. Sem dependências externas. `--exemplo` gera dados sintéticos. |
 | `.github/workflows/atualizar.yml` | Agenda a atualização. |
 
